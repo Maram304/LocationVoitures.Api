@@ -1,0 +1,53 @@
+using LocationVoitures.Api.Data;
+using LocationVoitures.Api.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace LocationVoitures.Api.Repositories
+{
+    public class CategoryVoitureRepository : ICategoryVoitureRepository
+    {
+        private readonly ApplicationDbContext _context;
+
+        public CategoryVoitureRepository(ApplicationDbContext context)
+        {
+            _context = context;
+        }
+
+        public IEnumerable<CategoryVoiture> GetAll()
+        {
+            return _context.CategoriesVoitures.AsNoTracking().ToList();
+        }
+
+        public CategoryVoiture? GetById(int id)
+        {
+            return _context.CategoriesVoitures.Find(id);
+        }
+
+        public void Add(CategoryVoiture category)
+        {
+            _context.CategoriesVoitures.Add(category);
+            _context.SaveChanges();
+        }
+
+        public void Update(CategoryVoiture category)
+        {
+            _context.CategoriesVoitures.Update(category);
+            _context.SaveChanges();
+        }
+
+        public void Delete(int id)
+        {
+            var category = _context.CategoriesVoitures.Find(id);
+            if (category != null)
+            {
+                _context.CategoriesVoitures.Remove(category);
+                _context.SaveChanges();
+            }
+        }
+
+        public bool Exists(int id)
+        {
+            return _context.CategoriesVoitures.Any(c => c.Id == id);
+        }
+    }
+}

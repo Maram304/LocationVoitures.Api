@@ -1,6 +1,41 @@
-@LocationVoitures.Api_HostAddress = http://localhost:5112
+@LocationVoitures.Api_HostAddress = https://localhost:7041
 
-GET {{LocationVoitures.Api_HostAddress}}/weatherforecast/
+### Get all categories
+GET {{LocationVoitures.Api_HostAddress}}/api/categories
 Accept: application/json
 
-###
+### Create a category
+POST {{LocationVoitures.Api_HostAddress}}/api/categories
+Content-Type: application/json
+
+{
+  "libelle": "Économique",
+  "description": "Citadines compactes et économiques",
+  "imageUrl": "/images/categories/eco.jpg"
+}
+
+### Get category by ID
+GET {{LocationVoitures.Api_HostAddress}}/api/categories/1
+Accept: application/json
+
+### Get all vehicles
+GET {{LocationVoitures.Api_HostAddress}}/api/voitures
+Accept: application/json
+
+### Create a vehicle
+POST {{LocationVoitures.Api_HostAddress}}/api/voitures
+Content-Type: application/json
+
+{
+  "marque": "Renault",
+  "modele": "Clio 5",
+  "matricule": "220-TN-1045",
+  "annee": 2023,
+  "prixJour": 85.00,
+  "estDisponible": true,
+  "categoryVoitureId": 1
+}
+
+### Get vehicles by category
+GET {{LocationVoitures.Api_HostAddress}}/api/voitures/category/1
+Accept: application/json
